@@ -1,0 +1,32 @@
+# RescueGrid
+
+Run npm.cmd ci and node server.js with Node 24. Open http://127.0.0.1:3000 or the configured PORT. Local prototype only. There is no link to responders.
+
+The dashboard opens on India. Search for a city, village, landmark or PIN code, choose a result, then tap the exact crash site or use GPS. All India clears the selection. Locality labels are approximate and may include a district, subdivision or neighbourhood depending on map data. A bounding box is only a coarse check. Hospital results use India-tagged locations. Search starts at 5 km and expands to 15, 30 or 50 km when fewer than three candidates are found. Up to six named matches are ranked by direct distance. Select one to request OSRM driving directions. Lookup limits, incomplete mapping and unavailable services can omit facilities. Verify emergency capabilities, access and beds separately. No live traffic or bed feed is connected.
+
+Map tiles reveal viewed areas to OSM. Place queries and selected GPS or manually pinned locations go to Photon. Hospital lookup shares coordinates with Photon / Overpass and routing shares endpoints with OSRM. Reports including location and observations persist locally in reports.sqlite, without encryption or login. Keep this server loopback-only and use test reports. The optional English briefing sends structured observations to the configured model on explicit request. For local Ollama set LLM_PROVIDER=ollama and pull qwen2.5:3b. Run node model.test.js to check adapters.
+
+## Android companion and monitoring
+
+RescueGrid-debug.apk is a debug build for Android 10+ targeting API 35. Device testing is outstanding. It is experimental, can miss crashes and can report ordinary movement. Do not rely on it for emergencies. No direct public emergency service connection exists.
+
+Before travelling, mount the phone and start a trip from the visible app. Grant precise location and notification permissions. Leave the sharing checkbox clear for local-only tests. The foreground service requests GPS and a partial wake lock for up to four hours and needs a linear acceleration sensor. Allow 30 valid one-second windows for warm-up. A motion outlier over 25 m/s² opens a 30-second notification. Cancel stops monitoring. Otherwise the phone stores the event and, if enabled, submits it over HTTPS with up to three attempts using one UUID. Monitoring ends after an alert. Doze, permission changes, GPS loss, disabled notifications, process termination and device policies can disrupt the service. The website alone cannot monitor a locked phone.
+
+Test on a stationary device with controlled sensor playback, including screen lock, GPS loss, notification dismissal, process termination, permissions, low battery and network loss. Never stage a crash. Check both the notification and the receiving server. The app stores coordinates in private preferences. Clear app data after testing. Debug signing is unsuitable for distribution.
+
+Rebuild on Windows with JDK 21, Android SDK platform 35 under .android-tools/android-35 and build tools 35.0.1 under .android-tools/android-15. Run ./android/build.ps1. It embeds the trained detector parameters, builds the APK and verifies its signature.
+
+## Contact and dispatch integration
+
+1. Copy .env.example to .env. Keep credentials private. Local reports use reports.sqlite. On the dashboard, expand Recent reports and select an incident. Record verified milestones only. The assignment log prevents simultaneous local assignment of the same unit. These controls do not move an ambulance.
+2. For an authorised test contact set CONTACT_MODE=sms, TWILIO_SID, TWILIO_TOKEN, TWILIO_FROM and CONTACT_PHONE (E.164). Use a consenting private number. SMS fees may apply. Alternatively configure CONTACT_URL and CONTACT_TOKEN for an HTTPS webhook. For dispatch configure DISPATCH_URL and DISPATCH_TOKEN only with an approved receiver. Never target public emergency numbers.
+3. Set ALERTS_ENABLED=yes and restart Node only for an authorised pilot. The running development instance explicitly disables outbound calls. The browser requires the sharing checkbox before saving. The phone requires explicit sharing and a private HTTPS gateway. Set DEVICE_TOKEN to a random secret of at least 32 characters and enter the same secret in the app. Expose only POST /api/incidents through a dedicated authenticated, rate-limited gateway. Require the device bearer token there, strip Origin and forward to the server with Host 127.0.0.1:3020. Do not publish the dashboard or other APIs. The phone cannot use the PC's localhost address.
+4. Webhooks receive bearer-authenticated JSON with id, channel, observed time (at, Unix milliseconds), coords, map, kind and verified=false. Require idempotency by Idempotency-Key. A 2xx response records submitted only. Webhooks retry after 15, 30 and 60 seconds. Unsent requests expire after ten minutes. SMS is attempted once to avoid ambiguous duplicate sends. Delivery and responder acceptance must be checked independently. Local dismissal cannot recall sent messages. No automatic hospital reservation or live bed availability.
+
+## Training evidence
+
+Source: [Jair et al. driving recordings](https://github.com/jair-jr/driverBehaviorDataset). For each trip 16, 17, 20, 21 place data/<trip>/aceleracaoLinear_terra.csv in .training/<trip>-aceleracaoLinear.csv. Run node train.js, then rebuild Android. Only linear acceleration is used. Peak and RMS acceleration in one-second windows are scaled by training 95th percentiles and compared with the training 99.9th percentile of the combined score. Three training trips provided 2,260 windows. The held-out trip 21 produced 3 outliers among 807 windows before the additional alert gate. This is not sensitivity or specificity on crashes. The browser additionally checks a running baseline. Phone readings are used at runtime, not uploaded for automatic retraining.
+
+For supervised validation obtain authorised independently labelled impact data such as [VZCrash](https://huggingface.co/datasets/vzc-research-chapter/VZCrash) under its terms and consented mounted-phone recordings. Validate gravity removal, sensor units and device fit first. Split by vehicle, driver and trip. Evaluate missed crashes, false alerts per driving hour and alert latency on unseen trips. Run silent trials before enabling any operational integration.
+
+Run node --test --test-isolation=none for offline tests. All provider requests in tests are mocked.

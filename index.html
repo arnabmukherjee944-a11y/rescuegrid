@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RescueGrid · Incident desk</title>
+<link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/styles.css">
+<script defer src="/leaflet.js"></script><script defer src="/detector.js"></script><script defer src="/app.js"></script></head>
+<body>
+<header><a class="brand" href="#home"><svg width="38" height="32" viewBox="0 0 38 32" aria-hidden="true"><path d="M1 17H9L14 6L21 27L27 12L30 17H37" fill="none" stroke="#ff493e" stroke-width="4" stroke-linejoin="round"/></svg>RescueGrid</a>
+<a href="#desk" class="shortcut" data-i="3"></a>
+<select aria-label="Language" id="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select></header>
+<main>
+<section class="intro" id="home">
+<div class="lead">
+<h1><span data-i="0"></span><em data-i="1"></em></h1>
+<p data-i="2"></p>
+<a class="primary" href="#desk"><span data-i="3"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12H21M13 4L21 12L13 20"/></svg></a>
+</div>
+<a class="story" href="#steps"><span data-i="4"></span><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none"><path d="M12 2V22M4 14L12 22L20 14"/></svg></a>
+</section>
+<section id="steps">
+<h2 data-i="4"></h2>
+<div class="stages">
+<svg class="pulse" viewBox="0 0 900 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 55H125L139 40L156 75L173 6L190 94L205 55H425Q448 55 465 32T511 10H650Q680 10 704 33T753 55H900"/></svg>
+<article><h3 data-i="5"></h3><p data-i="6"></p></article><article><h3 data-i="7"></h3><p data-i="8"></p></article><article><h3 data-i="9"></h3><p data-i="10"></p></article>
+</div><a class="primary" href="#desk" data-i="3"></a>
+</section>
+<section id="desk">
+<div class="tools"><h2 data-t="0"></h2><button id="gps" data-t="1"></button></div>
+<p data-t="2"></p>
+<div id="relay"></div>
+<div class="workspace">
+<div class="geo">
+<div class="searchbox" role="search">
+<div class="searchrow"><input id="place" type="search" maxlength="120" autocomplete="off"><button id="searchPlace"></button><button id="national"></button></div>
+<div id="placeHits"></div>
+<div id="area" role="status"></div>
+</div>
+<div id="map"></div>
+<div class="mapbar"><output id="pin"></output><button id="find" data-t="3" disabled></button></div>
+<div id="routeInfo" hidden><output id="distance"></output><button id="fit" data-i="11"></button></div>
+<small data-t="4"></small>
+</div>
+<aside><h2 data-t="7"></h2><p id="message" role="status"></p><div id="choices"></div>
+<details open><summary data-t="8"></summary><form><label><span data-t="9"></span><input type="number" min="1" max="100" id="people"></label>
+<label><input type="checkbox" id="unresponsive"><span data-t="10"></span></label>
+<label><input type="checkbox" value="Fire"><span data-t="11"></span></label>
+<label><input type="checkbox" value="Entrapment"><span data-t="12"></span></label>
+<button id="save" disabled data-t="13"></button><p id="receipt" role="status"></p></form></details>
+<details><summary data-t="5"></summary><p data-t="6"></p><button id="watch"></button><p id="motion" role="status"></p></details>
+<details open><summary data-t="14"></summary><div id="response"></div><div id="history"></div></details></aside></div></section>
+<dialog><h2 data-t="15"></h2><p id="remaining"></p><button id="cancel" data-t="16"></button></dialog>
+</main></body></html>

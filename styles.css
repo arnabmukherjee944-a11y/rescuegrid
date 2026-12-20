@@ -1,0 +1,97 @@
+@font-face{font-family:Barlow;src:url('/display.woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Manrope;src:url('/text.woff2');font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--red:#ff5146;--line:#30353c;--sub:#b7c1cc;--pad:clamp(18px,5vw,96px);scroll-padding-top:70px;background:#080b0e;color:#fafafa;font:15px/1.55 Manrope,sans-serif}
+body,h1,h2,h3,p{margin:0}
+header,.brand,.primary,.story,.tools,.mapbar,#routeInfo:not([hidden]),label{display:flex;align-items:center;gap:12px}
+a{color:inherit;text-decoration:none}
+header{position:fixed;top:0;width:100%;height:70px;background:#06090cf5;border-bottom:1px solid #ffffff20;padding:0 var(--pad);z-index:1200}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.04em;margin-right:auto;gap:8px}
+.shortcut,.story{font-size:13px;font-weight:700;letter-spacing:.03em}
+.shortcut{border-right:1px solid #ffffff40;padding-right:18px}
+.shortcut:hover,.story:hover{color:var(--red)}
+button,input,select,.primary{font:inherit;font-weight:700;color:white;background:#14191e;border:1px solid #404750;border-radius:7px;padding:10px 14px}
+select{padding:7px 10px;font-size:14px}
+button,select,summary{cursor:pointer}
+button:hover{background:#283039}
+button:disabled{background:#292f35!important;color:#aeb5bd!important;cursor:default}
+:focus-visible{outline:3px solid #ffd691;outline-offset:4px}
+.intro{position:relative;min-height:max(640px,100svh);display:flex;align-items:center;padding:100px var(--pad);isolation:isolate;overflow:hidden;background:black}
+.intro:before{content:'';position:absolute;inset:60px 0 0 30%;background:linear-gradient(90deg,#000 0%,#000c 15%,transparent 44%),linear-gradient(0deg,#000 0%,transparent 28%),url('/running-ambulance.jpg') 46% center/cover;z-index:-1}
+h1{font:700 clamp(60px,9vw,144px)/.92 Barlow,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+h1 em{display:block;color:var(--red);font-style:normal}
+html:not(:lang(en)) h1{font:700 clamp(34px,5vw,84px)/1.38 sans-serif}
+.lead p{max-width:min(40vw,460px);font-size:clamp(16px,1.4vw,21px);margin:26px 0;color:#e0e5ea;text-wrap:balance}
+.primary,#find,#save{background:var(--red);color:#100b0a;border:0}
+.primary{width:fit-content;padding:15px 22px;gap:28px;font-weight:800}
+.primary:hover,#find:hover,#save:hover{background:#ff796c}
+.story{position:absolute;bottom:32px;left:var(--pad)}
+#steps{padding:10vh var(--pad);background:#0c1015}
+#steps h2{font:700 clamp(40px,6vw,88px)/1.25 Barlow,sans-serif;text-transform:uppercase}
+.stages{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:5vw;padding:118px 0 40px}
+.pulse{position:absolute;width:100%;height:86px;top:16px;stroke:var(--red);stroke-width:3;fill:none}
+.pulse path{vector-effect:non-scaling-stroke}
+article h3{font-size:clamp(20px,2vw,34px);letter-spacing:-.03em}
+article p{color:var(--sub);max-width:38ch;margin-top:10px}
+#desk{padding:22px 3vw 40px;min-height:calc(100svh - 70px)}
+.tools,.mapbar,#routeInfo{justify-content:space-between;flex-wrap:wrap}
+.tools h2{font-size:clamp(24px,3vw,40px);letter-spacing:-.035em}
+#desk p,small{color:var(--sub);margin:8px 0 16px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,30vw,480px);border:1px solid var(--line);background:#101419;border-radius:12px;overflow:hidden}
+.geo{min-width:0}
+.searchbox{padding:15px 18px}
+.searchrow{display:flex;flex-wrap:wrap;gap:8px}
+#place{flex:1;min-width:min(100%,220px);background:#080b0e;font-weight:500}
+#place::placeholder{color:var(--sub)}
+#searchPlace{background:#e0edf8;color:#101419}
+#placeHits button{display:block;text-align:left;width:100%;margin-top:6px;font-weight:500}
+#area{margin-top:10px;color:#a4dcf5;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:580px){#place{flex-basis:100%}.searchrow button{flex:1}}
+#map{height:clamp(390px,58svh,850px);background:#252d34;isolation:isolate}
+.leaflet-tile-pane{filter:grayscale(.95) invert(1) brightness(1.25) contrast(.82)}
+.leaflet-control-zoom a{color:black}
+.mapbar,#routeInfo{padding:12px 18px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#routeInfo{color:#7ce5f7}
+small{display:block;padding:0 18px}
+aside{padding:20px;border-left:1px solid var(--line);overflow:auto;max-height:calc(58svh + 210px);scrollbar-color:#59616c transparent}
+aside h2{font-size:21px}
+details{border-top:1px solid var(--line);margin-top:14px}
+summary{padding:15px 0;font-weight:750;font-size:17px}
+label{margin-bottom:14px;flex-wrap:wrap}
+input[type=number]{width:90px}
+input[type=checkbox]{accent-color:var(--red);width:19px;height:19px;margin:0}
+#choices button,#history button{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:13px 8px;border-radius:0;overflow-wrap:anywhere;font-size:14px}
+#choices button:hover,#history button:hover,#choices button[aria-pressed=true]{color:#8beaf8;background:#153039}
+#choices small{padding:0}
+#relay{margin:0 0 16px;color:#ffca94}
+#response:not(:empty){padding-bottom:12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#response button{margin:8px 6px 0 0;font-size:13px}
+#desk #message,#desk #motion,#desk #receipt{color:#b8dcea}
+dialog{color:white;background:#14191e;border:1px solid #45494f;border-radius:14px;padding:30px}
+dialog::backdrop{background:#030508cc}
+.hospital-pin,.crash-pin{display:grid;place-items:center;background:#14383f;color:#a4f7ff;border:2px solid #80e5ed;border-radius:50%;font:800 14px Manrope,sans-serif;box-shadow:0 3px 8px #0009}
+.crash-pin{background:#e33930;border-color:white;color:white}
+.hospital-pin.chosen{background:#7feafa;color:#022226;border-color:white}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.intro:before{animation:arrive 1.7s cubic-bezier(.16,1,.3,1)}
+@keyframes arrive{from{transform:scale(1.055)}}
+.pulse path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.7s ease}
+.seen .pulse path{stroke-dashoffset:0}
+details[open]>:not(summary){animation:reveal .35s ease-out}
+@keyframes reveal{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+}
+@media(max-width:920px){
+.workspace{grid-template-columns:1fr}aside{border:none;border-top:1px solid var(--line);max-height:none}
+#map{height:44svh;min-height:290px}
+}
+@media(max-width:740px){
+header{height:60px}.brand{font-size:18px}.shortcut{display:none}
+.intro{align-items:end;padding:260px var(--pad) 76px;min-height:max(690px,100svh)}
+.intro:before{inset:56px 0 auto;height:54%;background:linear-gradient(0deg,black,transparent 42%),url('/running-ambulance.jpg') center 54%/cover}
+h1{font-size:clamp(52px,12vw,78px)}.lead p{max-width:38ch;margin:16px 0}.story{bottom:22px}
+.stages{grid-template-columns:1fr;padding:100px 0 30px}
+.pulse{height:58px}.tools button{font-size:13px}
+#routeInfo,.mapbar{padding:12px}#desk{padding:16px 10px 36px}#desk>p{font-size:14px}
+}
+

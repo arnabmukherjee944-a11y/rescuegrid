@@ -1,0 +1,18 @@
+{
+  "name": "rescuegrid",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Crash-to-care emergency response workflow prototype",
+  "scripts": {
+    "build": "node build-public.js",
+    "preview": "node preview.mjs",
+    "test": "node --test --test-isolation=none",
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "leaflet": "^1.9.4"
+  }
+}
